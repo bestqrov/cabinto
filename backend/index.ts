@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { connecDB } from "./libs/connectDB";
+import { bootstrapSuperAdmin } from "./libs/bootstrapSuperAdmin";
 import userRouter from "./routes/user.route";
 import supplierRouter from "./routes/supplier.route";
 import prescriptionRouter from "./routes/prescription.route";
@@ -32,7 +33,7 @@ const app = express();
 // Derrière le reverse proxy de Coolify (Traefik) : vraie IP client pour le rate limit
 app.set("trust proxy", 1);
 
-connecDB();
+connecDB().then(() => bootstrapSuperAdmin()).catch(console.error);
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

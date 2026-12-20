@@ -66,7 +66,7 @@ export default function FeuillesList() {
 
   const fetchFeuilles = async () => {
     try {
-      const res = await fetch("${API_URL}/feuilles");
+      const res = await fetch(`${API_URL}/feuilles`);
       const data = await res.json();
 
       if (data.success) {

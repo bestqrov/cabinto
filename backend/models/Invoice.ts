@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 
 import mongoose from "mongoose";
 
@@ -29,6 +30,8 @@ const invoiceSchema = new mongoose.Schema<IInvoice>(
   },
   { timestamps: true }
 );
+
+invoiceSchema.plugin(tenantPlugin);
 
 const Invoice = mongoose.model<IInvoice>("Invoice", invoiceSchema);
 export default Invoice

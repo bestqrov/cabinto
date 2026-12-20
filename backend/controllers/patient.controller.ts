@@ -17,6 +17,7 @@ export async function createPatient(req: Request, res: Response) {
       email, adresse, maladies, allergies, medicaments,
       antecedents, hygiene, tabac, sucre, motif,
       groupeSanguin, contactUrgence,
+      userId: req.user?._id,
     });
     await patient.save();
     res.status(201).json(patient);

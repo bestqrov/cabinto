@@ -94,7 +94,7 @@ export default function PatientCreate() {
   // ---------------- Fetch Patients ----------------
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -137,7 +137,7 @@ export default function PatientCreate() {
     }
 
     try {
-      let url = "${API_URL}/patient";
+      let url = `${API_URL}/patient`;
       let method = "POST";
 
       if (editingId) {

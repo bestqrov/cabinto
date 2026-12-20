@@ -57,7 +57,7 @@ export default function SuppliersList() {
   const fetchSuppliers = async () => {
     try {
       setLoading(true);
-      const res = await fetch("${API_URL}/supplier", {
+      const res = await fetch(`${API_URL}/supplier`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();

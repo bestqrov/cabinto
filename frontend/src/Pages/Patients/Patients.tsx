@@ -53,7 +53,7 @@ export default function Patients() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

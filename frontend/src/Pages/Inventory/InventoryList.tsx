@@ -92,7 +92,7 @@ export default function InventoryList() {
   const fetchInventory = async () => {
     try {
       setLoading(true);
-      const res = await fetch("${API_URL}/inventory", {
+      const res = await fetch(`${API_URL}/inventory`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -112,10 +112,10 @@ export default function InventoryList() {
   const fetchStats = async () => {
     try {
       const [lowStockRes, expiredRes] = await Promise.all([
-        fetch("${API_URL}/inventory/low-stock", {
+        fetch(`${API_URL}/inventory/low-stock`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch("${API_URL}/inventory/expired", {
+        fetch(`${API_URL}/inventory/expired`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);

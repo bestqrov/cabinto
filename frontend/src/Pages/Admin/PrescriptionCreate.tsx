@@ -31,11 +31,11 @@ export default function PrescriptionCreate() {
 
   // جلب المرضى + الأطباء
   async function fetchData() {
-    const res1 = await fetch("${API_URL}/patient", {
+    const res1 = await fetch(`${API_URL}/patient`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     const res2 = await fetch(
-      "${API_URL}/auth/users?role=Praticien",
+      `${API_URL}/auth/users?role=Praticien`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }
@@ -47,7 +47,7 @@ export default function PrescriptionCreate() {
 
   // جلب جميع الوصفات
   async function fetchPrescriptions() {
-    const res = await fetch("${API_URL}/prescription", {
+    const res = await fetch(`${API_URL}/prescription`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (res.ok) setPrescriptions(await res.json());
@@ -74,7 +74,7 @@ export default function PrescriptionCreate() {
     const body = { patient, praticien, date, medicines };
     const url = editId
       ? `${API_URL}/prescription/${editId}`
-      : "${API_URL}/prescription";
+      : `${API_URL}/prescription`;
 
     const method = editId ? "PUT" : "POST";
 

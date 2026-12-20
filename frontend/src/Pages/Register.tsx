@@ -1,10 +1,12 @@
 import { API_URL } from '../config';
 import { Link } from "react-router-dom";
-import praticien from "../images/praticien.webp";
+import praticien from "../images/dentist.webp";
 import { useEffect, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 
 export default function Register() {
+  const [clinicName, setClinicName] = useState<string>("");
+  const [specialite, setSpecialite] = useState<string>("");
   const [fullname, setFullname] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -17,12 +19,13 @@ export default function Register() {
     setLoading(true);
     setErrorMessage("");
     try {
-      const res = await fetch("${API_URL}/auth/register", {
+      const res = await fetch(`${API_URL}/auth/register-clinic`, {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ fullname, email, password }),
+        body: JSON.stringify({ clinicName, specialite, fullname, email, password }),
       });
       const data = await res.json();
       if (data?.error) {
@@ -30,10 +33,11 @@ export default function Register() {
       } else {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
+        if (data.clinic) localStorage.setItem("clinic", JSON.stringify(data.clinic));
         setEmail("");
         setPassword("");
         toast.success(`Bienvenue ${data.user.fullname}`);
-        window.location.href = "/";
+        window.location.href = "/dashboard";
       }
     } catch (error) {
       console.log(error);
@@ -80,10 +84,10 @@ export default function Register() {
 
           <div className="bg-white p-8 rounded-2xl shadow-xl">
             <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">
-              Créer un compte
+              Créer votre cabinet
             </h2>
             <p className="text-center text-gray-500 mb-8">
-              Rejoignez Cabinto dès maintenant
+              14 jours d'essai gratuit, sans carte bancaire
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -94,8 +98,38 @@ export default function Register() {
               )}
               
               <div>
+                <label className="block text-gray-700 font-medium mb-2" htmlFor="clinicName">
+                  Nom du cabinet
+                </label>
+                <input
+                  type="text"
+                  id="clinicName"
+                  value={clinicName}
+                  onChange={(e) => setClinicName(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                  placeholder="Cabinet Dr. Dupont"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-700 font-medium mb-2" htmlFor="specialite">
+                  Spécialité
+                </label>
+                <input
+                  type="text"
+                  id="specialite"
+                  value={specialite}
+                  onChange={(e) => setSpecialite(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                  placeholder="Dermatologie, Dentaire, Généraliste…"
+                  
+                />
+              </div>
+
+              <div>
                 <label className="block text-gray-700 font-medium mb-2" htmlFor="fullname">
-                  Nom complet
+                  Votre nom complet
                 </label>
                 <input
                   type="text"

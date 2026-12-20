@@ -68,7 +68,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      const res = await axios.get("${API_URL}/settings/cabinet", {
+      const res = await axios.get(`${API_URL}/settings/cabinet`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

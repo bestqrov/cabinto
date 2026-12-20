@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import { Schema, model, Types } from "mongoose";
 
 const ActeSchema = new Schema(
@@ -96,6 +97,8 @@ const FeuilleDeSoinsSchema = new Schema(
     timestamps: true
   }
 );
+
+FeuilleDeSoinsSchema.plugin(tenantPlugin);
 
 export const FeuilleDeSoins = model(
   "FeuilleDeSoins",

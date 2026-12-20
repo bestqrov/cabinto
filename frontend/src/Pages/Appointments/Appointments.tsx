@@ -26,7 +26,7 @@ export default function Appointments() {
 
   const fetchAppointments = async () => {
     try {
-      const res = await fetch("${API_URL}/appointment", {
+      const res = await fetch(`${API_URL}/appointment`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

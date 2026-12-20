@@ -212,7 +212,8 @@ export async function createPersonnelWithUser(req: Request, res: Response) {
     }
 
     // Check existing user/email
-    const existUser = await User.findOne({ email });
+    // Email unique sur toute la plateforme (hors filtre tenant)
+    const existUser = await User.collection.findOne({ email: String(email).toLowerCase().trim() });
     if (existUser) {
       return res.status(400).json({ error: "Email déjà utilisé" });
     }
@@ -225,7 +226,7 @@ export async function createPersonnelWithUser(req: Request, res: Response) {
 
     const newUser = await User.create({
       fullname: `${prenom} ${nom}`,
-      email,
+      email: String(email).toLowerCase().trim(),
       password: hashed,
       role,
       avatar: photoProfile || undefined,

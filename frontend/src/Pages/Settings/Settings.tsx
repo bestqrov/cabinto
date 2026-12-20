@@ -254,7 +254,7 @@ export default function Settings() {
   const handleBackup = async () => {
     setLoading(true);
     try {
-      const res = await fetch("${API_URL}/backup/create", {
+      const res = await fetch(`${API_URL}/backup/create`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -292,7 +292,7 @@ export default function Settings() {
     formData.append("backup", file);
 
     try {
-      const res = await fetch("${API_URL}/backup/restore", {
+      const res = await fetch(`${API_URL}/backup/restore`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -389,13 +389,13 @@ export default function Settings() {
     const dentistCount = personnelList.filter(p => p.role === "Dentist").length;
     
     if (personnelData.role === "Receptionist" && receptionistCount >= 1) {
-      toast.error("⚠️ Limite atteinte: Un seul secrétaire est autorisé, veuillez contacter Dentissra");
+      toast.error("⚠️ Limite atteinte: Un seul secrétaire est autorisé, veuillez contacter le support Cabinto");
       setLoading(false);
       return;
     }
     
     if (personnelData.role === "Dentist" && dentistCount >= 10) {
-      toast.error("⚠️ Limite atteinte: Maximum 10 docteurs autorisés, veuillez contacter Dentissra");
+      toast.error("⚠️ Limite atteinte: Maximum 10 docteurs autorisés, veuillez contacter le support Cabinto");
       setLoading(false);
       return;
     }
@@ -404,7 +404,7 @@ export default function Settings() {
 
     try {
       console.log('Sending personnel data:', personnelData);
-      const res = await fetch("${API_URL}/auth/register", {
+      const res = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -456,7 +456,7 @@ export default function Settings() {
 
   const fetchPersonnelList = async () => {
     try {
-      const res = await fetch("${API_URL}/auth/users", {
+      const res = await fetch(`${API_URL}/auth/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -476,7 +476,7 @@ export default function Settings() {
 
   const fetchExistingPersonnel = async () => {
     try {
-      const res = await fetch("${API_URL}/personnel", {
+      const res = await fetch(`${API_URL}/personnel`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -875,7 +875,7 @@ export default function Settings() {
                           onChange={handleCabinetChange}
                           required
                           className="w-full px-4 py-3 pt-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                          placeholder="Ex: Cabinet Dr. Bahija Lemrhari"
+                          placeholder="Ex: Cabinet Dr. Dupont"
                         />
                       </div>
 

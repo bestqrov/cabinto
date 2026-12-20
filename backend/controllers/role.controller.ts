@@ -20,9 +20,10 @@ export const updateUserRole = async (req: Request, res: Response) => {
     user.role = role;
     await user.save();
 
+    const { password, ...safeUser } = user.toObject();
     res.status(200).json({
       message: "تم تحديث الدور بنجاح",
-      user,
+      user: safeUser,
     });
   } catch (error) {
     console.log(error);

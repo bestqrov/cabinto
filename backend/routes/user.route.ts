@@ -7,10 +7,22 @@ import { Role } from "../libs/role.enum";
 
 const userRouter = e.Router();
 
-userRouter.post("/register", userController.register);
+// Inscription publique d'un nouveau cabinet
+userRouter.post("/register-clinic", userController.registerClinic);
+// Ajout d'un membre du personnel par l'admin du cabinet
+userRouter.post(
+  "/register",
+  isAuthenticate,
+  authorizeRoles(Role.Admin),
+  userController.register
+);
 userRouter.post("/login", userController.login);
 userRouter.post("/logout", (req, res) => {
-  res.clearCookie("token", { httpOnly: true, sameSite: "strict" });
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
   res.json({ success: "Déconnexion réussie" });
 });
 userRouter.get("/me", isAuthenticate, userController.me);

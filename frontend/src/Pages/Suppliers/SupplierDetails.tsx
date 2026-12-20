@@ -17,7 +17,7 @@ export default function SupplierDetails() {
 
   const fetchSuppliers = async () => {
     try {
-      const res = await fetch("${API_URL}/supplier", {
+      const res = await fetch(`${API_URL}/supplier`, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
       });

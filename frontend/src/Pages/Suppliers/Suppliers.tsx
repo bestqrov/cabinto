@@ -23,7 +23,7 @@ export default function Suppliers() {
 
   async function fetchSuppliers() {
     try {
-      const res = await fetch("${API_URL}/supplier", {
+      const res = await fetch(`${API_URL}/supplier`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,

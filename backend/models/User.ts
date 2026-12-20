@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
  interface IUser {
@@ -39,7 +40,7 @@ const userSchema = new mongoose.Schema<IUser>(
     },
     role: {
       type: String,
-      enum: ["Admin", "Dentist", "Receptionist","user"],
+      enum: ["SuperAdmin", "Admin", "Dentist", "Receptionist", "user"],
       default: "user",
     },
     avatar: {
@@ -75,6 +76,8 @@ const userSchema = new mongoose.Schema<IUser>(
   },
   { timestamps: true }
 );
+
+userSchema.plugin(tenantPlugin);
 
 export const User = mongoose.model("User", userSchema);
 export default User;

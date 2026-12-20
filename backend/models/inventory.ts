@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 interface IInventory {
@@ -76,6 +77,8 @@ const inventorySchema = new mongoose.Schema<IInventory>(
   },
   { timestamps: true }
 );
+
+inventorySchema.plugin(tenantPlugin);
 
 const Inventory = mongoose.model("Inventory", inventorySchema);
 export default Inventory;

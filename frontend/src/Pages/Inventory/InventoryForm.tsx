@@ -81,7 +81,7 @@ export default function InventoryForm() {
 
   const fetchSuppliers = async () => {
     try {
-      const res = await fetch("${API_URL}/supplier", {
+      const res = await fetch(`${API_URL}/supplier`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -160,7 +160,7 @@ export default function InventoryForm() {
 
       const url = isEditMode
         ? `${API_URL}/inventory/${id}`
-        : "${API_URL}/inventory";
+        : `${API_URL}/inventory`;
 
       const method = isEditMode ? "PUT" : "POST";
 

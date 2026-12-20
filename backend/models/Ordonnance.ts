@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 const MedicamentSchema = new mongoose.Schema({
@@ -37,5 +38,7 @@ const OrdonnanceSchema = new mongoose.Schema({
     type: String,
   },
 }, { timestamps: true });
+
+OrdonnanceSchema.plugin(tenantPlugin);
 
 export default mongoose.model("Ordonnance", OrdonnanceSchema);

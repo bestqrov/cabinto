@@ -49,7 +49,7 @@ export default function AppointmentsList() {
 
   const fetchAppointments = async () => {
     try {
-      const res = await fetch("${API_URL}/appointment");
+      const res = await fetch(`${API_URL}/appointment`);
       const data = await res.json();
 
       if (res.ok) {

@@ -72,7 +72,7 @@ export default function FeuilleForm() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient");
+      const res = await fetch(`${API_URL}/patient`);
       const data = await res.json();
       if (res.ok) {
         setPatients(data);
@@ -160,7 +160,7 @@ export default function FeuilleForm() {
     try {
       const url = id
         ? `${API_URL}/feuilles/${id}`
-        : "${API_URL}/feuilles";
+        : `${API_URL}/feuilles`;
 
       const method = id ? "PUT" : "POST";
 

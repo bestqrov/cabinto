@@ -1,3 +1,4 @@
+import { isAuthenticate } from "../middlewares/isAuthenticate";
 import { Router } from "express";
 import {
   createOrdonnance,
@@ -8,6 +9,7 @@ import {
 } from "../controllers/ordonnance.controller";
 
 const router = Router();
+router.use(isAuthenticate);
 
 router.post("/", createOrdonnance);
 router.get("/", getOrdonnances);

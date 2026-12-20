@@ -46,7 +46,7 @@
   </text>
 
   <!-- Name bottom -->
-  <text x="100" y="172" font-family="Georgia, serif" font-size="10.5" fill="white" text-anchor="middle" letter-spacing="1" font-weight="bold">Dr. B. LEMRHARI</text>
+  <text x="100" y="172" font-family="Georgia, serif" font-size="10.5" fill="white" text-anchor="middle" letter-spacing="1" font-weight="bold">CABINTO</text>
 
   <!-- Decorative dots -->
   <circle cx="55" cy="100" r="2.5" fill="rgba(255,255,255,0.4)"/>

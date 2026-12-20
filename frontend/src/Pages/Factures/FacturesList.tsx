@@ -54,7 +54,7 @@ export default function FacturesList() {
 
   const fetchFactures = async () => {
     try {
-      const res = await fetch("${API_URL}/factures");
+      const res = await fetch(`${API_URL}/factures`);
       const data = await res.json();
 
       if (data.success) {

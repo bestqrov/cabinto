@@ -29,7 +29,7 @@ export default function Main() {
   // ----------------------------
   useEffect(() => {
     (async () => {
-      const res = await fetch("${API_URL}/auth/me", {
+      const res = await fetch(`${API_URL}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -42,7 +42,7 @@ export default function Main() {
     if (!currentUser) return;
 
     (async () => {
-      const res = await fetch("${API_URL}/auth/users", {
+      const res = await fetch(`${API_URL}/auth/users`, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
       });

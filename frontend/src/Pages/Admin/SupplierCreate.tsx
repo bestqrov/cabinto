@@ -64,7 +64,7 @@ export default function SupplierCreate() {
     setLoading(true);
 
     try {
-      let url = "${API_URL}/supplier";
+      let url = `${API_URL}/supplier`;
       let method = "POST";
 
       if (id) {

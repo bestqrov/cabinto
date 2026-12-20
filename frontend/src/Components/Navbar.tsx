@@ -57,7 +57,7 @@ export default function Navbar() {
     if (!user) return;
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("${API_URL}/notification", {
+      const res = await fetch(`${API_URL}/notification`, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
       });

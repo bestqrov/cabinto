@@ -1,5 +1,4 @@
 import { API_URL } from '../config';
-import logo from "../../assits/Logo.png";
 import { useEffect, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 
@@ -19,7 +18,8 @@ export default function Login() {
   };
 
   const redirectByRole = (role: string) => {
-    if (role === "Receptionist") window.location.href = "/secretary-dashboard";
+    if (role === "SuperAdmin") window.location.href = "/platform";
+    else if (role === "Receptionist") window.location.href = "/secretary-dashboard";
     else if (role === "Dentist") window.location.href = "/doctor-dashboard";
     else window.location.href = "/dashboard";
   };
@@ -59,39 +59,6 @@ export default function Login() {
     }
   };
 
-  const quickLogin = async (role: "admin" | "secretary" | "doctor") => {
-    setLoading(true);
-    setErrorMessage("");
-    const credentials = {
-      admin: { email: "admin@admin.com", password: "admin1234567890" },
-      secretary: { email: "secretary@dental.com", password: "secretary123" },
-      doctor: { email: "doctor@dental.com", password: "doctor123" },
-    };
-    try {
-      const res = await fetch(`${API_URL}/auth/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(credentials[role]),
-      });
-      const data = await res.json();
-      if (data?.error) {
-        setErrorMessage(data.error);
-        toast.error(data.error);
-      } else {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
-        toast.success(`Connexion rapide - ${data.user.fullname}`);
-        redirectByRole(data.user.role);
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Erreur de connexion");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
     if (errorMessage) {
       const timeout = setTimeout(() => setErrorMessage(""), 5000);
@@ -105,10 +72,9 @@ export default function Login() {
 
         {/* Logo centered */}
         <div className="flex flex-col items-center mb-8">
-          <img src="/logo.svg" alt="Cabinet Dr. Bahija Lemrhari" className="w-24 h-24 mb-4 drop-shadow-md" />
-          <h2 className="text-xl font-bold text-purple-900 tracking-tight text-center">Dr. BAHIJA LEMRHARI</h2>
-          <p className="text-sm text-purple-600 mt-1 font-medium">Dermatologue & Vénérologue</p>
-          <p className="text-xs text-gray-400 mt-0.5">Médecine Esthétique & Laser</p>
+          <img src="/logo.svg" alt="Cabinto" className="w-24 h-24 mb-4 drop-shadow-md" />
+          <h2 className="text-2xl font-bold text-purple-900 tracking-tight text-center">Cabinto</h2>
+          <p className="text-sm text-purple-600 mt-1 font-medium">Gestion moderne de cabinet médical</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -164,33 +130,17 @@ export default function Login() {
             {loading ? "Connexion..." : "Se connecter"}
           </button>
 
-          {/* Demo quick login */}
-          <div className="relative my-2">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-gray-200"></span>
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-gray-400 font-medium tracking-widest">Demo</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2">
-            {(["Admin", "Secretary", "Doctor"] as const).map((role) => (
-              <button
-                key={role}
-                type="button"
-                disabled={loading}
-                onClick={() => quickLogin(role.toLowerCase() as any)}
-                className="py-2 px-1 text-[10px] font-bold uppercase tracking-tight bg-gray-50 border border-gray-100 rounded-lg hover:bg-blue-50 hover:text-blue-600 hover:border-blue-100 transition-all text-gray-600 disabled:opacity-50"
-              >
-                {role}
-              </button>
-            ))}
-          </div>
         </form>
 
+        <p className="text-center text-sm text-gray-500 mt-6">
+          Nouveau cabinet ?{" "}
+          <a href="/register" className="text-purple-700 font-semibold hover:underline">
+            Créer un compte gratuitement
+          </a>
+        </p>
+
         <p className="text-center text-gray-400 text-[10px] mt-6 uppercase tracking-widest">
-          &copy; 2026 Cabinet Dr. Bahija Lemrhari — Inezgane
+          &copy; {new Date().getFullYear()} Cabinto
         </p>
       </div>
     </div>

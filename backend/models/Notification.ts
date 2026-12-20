@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 const NotificationSchema = new mongoose.Schema(
@@ -22,5 +23,7 @@ const NotificationSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+NotificationSchema.plugin(tenantPlugin);
 
 export default mongoose.model("Notification", NotificationSchema);

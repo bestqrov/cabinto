@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 const PatientSchema = new mongoose.Schema({
@@ -32,5 +33,7 @@ const PatientSchema = new mongoose.Schema({
     },
   ],
 }, { timestamps: true });
+
+PatientSchema.plugin(tenantPlugin);
 
 export default mongoose.model("Patient", PatientSchema);

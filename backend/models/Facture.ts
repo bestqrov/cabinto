@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose, { Schema, Document } from "mongoose";
 
 interface IPrestation {
@@ -64,7 +65,6 @@ const FactureSchema = new Schema(
     },
     numeroFacture: {
       type: String,
-      unique: true,
       required: true,
     },
     prestations: {
@@ -139,5 +139,8 @@ FactureSchema.pre("save", function (this: IFacture) {
   // Calculer resteAPayer
   this.resteAPayer = this.totalTTC - this.montantVerse;
 });
+
+FactureSchema.plugin(tenantPlugin);
+FactureSchema.index({ clinicId: 1, numeroFacture: 1 }, { unique: true });
 
 export default mongoose.model<IFacture>("Facture", FactureSchema);

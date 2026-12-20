@@ -23,6 +23,7 @@ import settingsRouter from "./routes/settings.route";
 import personnelRouter from "./routes/personnel.route";
 import whatsappRouter from "./routes/whatsapp.route";
 import doctorRouter from "./routes/doctor.route";
+import platformRouter from "./routes/platform.route";
 import path from "path";
 
 dotenv.config();
@@ -63,7 +64,7 @@ app.use(express.json({ limit: "10kb" }));
 
 // API Routes
 app.use("/api/auth/login", authLimiter);
-app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/register-clinic", authLimiter);
 app.use("/api/auth", userRouter);
 app.use("/api/supplier", supplierRouter);
 app.use("/api/prescription", prescriptionRouter);
@@ -81,6 +82,7 @@ app.use("/api/settings", settingsRouter);
 app.use("/api/personnel", personnelRouter);
 app.use("/api/whatsapp", whatsappRouter);
 app.use("/api/doctor", doctorRouter);
+app.use("/api/platform", platformRouter);
 
 // Serve Frontend Static Files
 const frontendPath = path.join(__dirname, "../frontend/dist");

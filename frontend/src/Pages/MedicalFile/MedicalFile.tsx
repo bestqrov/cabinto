@@ -74,7 +74,7 @@ export default function FeuilleDeSoinsForm() {
   const fetchFeuilles = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("${API_URL}/feuilles", {
+      const res = await fetch(`${API_URL}/feuilles`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -96,7 +96,7 @@ export default function FeuilleDeSoinsForm() {
   const fetchPatients = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -153,7 +153,7 @@ export default function FeuilleDeSoinsForm() {
     try {
       const url = editingId 
         ? `${API_URL}/feuilles/${editingId}`
-        : "${API_URL}/feuilles";
+        : `${API_URL}/feuilles`;
       
       const method = editingId ? "PUT" : "POST";
       

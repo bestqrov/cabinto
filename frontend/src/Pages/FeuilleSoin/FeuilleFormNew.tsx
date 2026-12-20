@@ -111,7 +111,7 @@ function FeuilleFormNew() {
 
   const loadCabinetInfo = async () => {
     try {
-      const res = await fetch("${API_URL}/settings/cabinet");
+      const res = await fetch(`${API_URL}/settings/cabinet`);
       const data = await res.json();
       if (data) {
         setForm(prev => ({
@@ -130,7 +130,7 @@ function FeuilleFormNew() {
   const fetchPatients = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -307,7 +307,7 @@ function FeuilleFormNew() {
 
       const url = id
         ? `${API_URL}/feuilles/${id}`
-        : "${API_URL}/feuilles";
+        : `${API_URL}/feuilles`;
 
       const method = id ? "PUT" : "POST";
 

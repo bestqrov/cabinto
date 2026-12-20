@@ -66,7 +66,7 @@ export default function AppointmentForm() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient");
+      const res = await fetch(`${API_URL}/patient`);
       const data = await res.json();
       if (res.ok) {
         setPatients(data);
@@ -112,7 +112,7 @@ export default function AppointmentForm() {
     try {
       const url = id
         ? `${API_URL}/appointment/${id}`
-        : "${API_URL}/appointment";
+        : `${API_URL}/appointment`;
 
       const method = id ? "PUT" : "POST";
 

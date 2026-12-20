@@ -20,7 +20,7 @@ export default function DoctorDashboard() {
     try {
       const token = localStorage.getItem("token");
       if (!token) throw new Error("No token");
-      const res = await fetch("${API_URL}/doctor/dashboard", {
+      const res = await fetch(`${API_URL}/doctor/dashboard`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) {
@@ -31,7 +31,7 @@ export default function DoctorDashboard() {
       setData(json);
       // fetch notifications for current user
       try {
-        const r2 = await fetch("${API_URL}/notification", { headers: { Authorization: `Bearer ${token}` } });
+        const r2 = await fetch(`${API_URL}/notification`, { headers: { Authorization: `Bearer ${token}` } });
         if (r2.ok) {
           const njson = await r2.json();
           setNotifications(njson);

@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 type FileType = "image" | "xray" | "pdf";
@@ -33,6 +34,8 @@ const medicalFileSchema = new mongoose.Schema<IMedicalFile>(
   },
   { timestamps: true }
 );
+
+medicalFileSchema.plugin(tenantPlugin);
 
 const MedicalFile = mongoose.model("MedicalFile", medicalFileSchema);
 export default MedicalFile;

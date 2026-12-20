@@ -73,7 +73,7 @@ export default function AppointmentCreate() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -90,7 +90,7 @@ export default function AppointmentCreate() {
   const fetchPraticiens = async () => {
     try {
       const res = await fetch(
-        "${API_URL}/auth/users?role=Praticien",
+        `${API_URL}/auth/users?role=Praticien`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -108,7 +108,7 @@ export default function AppointmentCreate() {
 
   const fetchAppointments = async () => {
     try {
-      const res = await fetch("${API_URL}/appointment", {
+      const res = await fetch(`${API_URL}/appointment`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -145,7 +145,7 @@ export default function AppointmentCreate() {
     setLoading(true);
 
     try {
-      let url = "${API_URL}/appointment";
+      let url = `${API_URL}/appointment`;
       let method = "POST";
 
       if (editingId) {

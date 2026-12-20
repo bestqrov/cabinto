@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 const AppointmentSchema = new mongoose.Schema({
@@ -40,5 +41,7 @@ const AppointmentSchema = new mongoose.Schema({
     type: String,
   },
 }, { timestamps: true });
+
+AppointmentSchema.plugin(tenantPlugin);
 
 export default mongoose.model("Appointment", AppointmentSchema);

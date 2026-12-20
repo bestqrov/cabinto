@@ -94,7 +94,7 @@ export default function SupplierForm() {
 
       const url = isEditMode
         ? `${API_URL}/supplier/${id}`
-        : "${API_URL}/supplier";
+        : `${API_URL}/supplier`;
 
       const method = isEditMode ? "PUT" : "POST";
 

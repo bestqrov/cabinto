@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 interface ISupplier {
@@ -20,7 +21,6 @@ const supplierSchema = new mongoose.Schema<ISupplier>(
     email: {
       type: String,
       required: true,
-      unique: true,
     },
     address: {
       type: String,
@@ -32,6 +32,9 @@ const supplierSchema = new mongoose.Schema<ISupplier>(
   },
   { timestamps: true }
 );
+
+supplierSchema.plugin(tenantPlugin);
+supplierSchema.index({ clinicId: 1, email: 1 }, { unique: true });
 
 const Supplier = mongoose.model("Supplier", supplierSchema);
 export default Supplier;

@@ -58,7 +58,7 @@ export default function OrdonnancesList() {
 
   const fetchOrdonnances = async () => {
     try {
-      const res = await fetch("${API_URL}/ordonnances");
+      const res = await fetch(`${API_URL}/ordonnances`);
       const data = await res.json();
 
       if (data.success) {

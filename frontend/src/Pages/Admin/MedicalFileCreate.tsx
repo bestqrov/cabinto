@@ -26,7 +26,7 @@ export default function MedicalFileCreate() {
   // Récupérer les patients
   async function fetchPatients() {
     try {
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) setPatients(await res.json());
@@ -38,7 +38,7 @@ export default function MedicalFileCreate() {
   // Récupérer tous les fichiers
   async function fetchFiles() {
     try {
-      const res = await fetch("${API_URL}/medicalFile", {
+      const res = await fetch(`${API_URL}/medicalFile`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) setFiles(await res.json());
@@ -64,7 +64,7 @@ export default function MedicalFileCreate() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("${API_URL}/medicalFile", {
+      const res = await fetch(`${API_URL}/medicalFile`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,

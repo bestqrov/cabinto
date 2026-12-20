@@ -31,8 +31,8 @@ export default function SecretaryDashboard() {
   const fetchStats = async () => {
     try {
       const [aptsRes, invRes] = await Promise.all([
-        fetch("${API_URL}/appointment"),
-        fetch("${API_URL}/invoice"),
+        fetch(`${API_URL}/appointment`),
+        fetch(`${API_URL}/invoice`),
       ]);
 
       const [aptsData, invData] = await Promise.all([aptsRes.json(), invRes.json()]);

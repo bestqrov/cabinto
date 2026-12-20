@@ -29,7 +29,7 @@ export default function InventoryCreate() {
 
   async function fetchInventory() {
     try {
-      const res = await fetch("${API_URL}/inventory", {
+      const res = await fetch(`${API_URL}/inventory`, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
         credentials: "include",
@@ -47,7 +47,7 @@ export default function InventoryCreate() {
   }
 
   async function fetchSuppliers() {
-    const res = await fetch("${API_URL}/supplier", {
+    const res = await fetch(`${API_URL}/supplier`, {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
       credentials: "include",
@@ -81,7 +81,7 @@ export default function InventoryCreate() {
       const res = await fetch(
         editId
           ? `${API_URL}/inventory/${editId}`
-          : "${API_URL}/inventory",
+          : `${API_URL}/inventory`,
         {
           method: editId ? "PUT" : "POST",
           headers: {

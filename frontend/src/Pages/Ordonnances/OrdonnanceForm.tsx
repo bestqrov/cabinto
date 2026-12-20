@@ -92,7 +92,7 @@ export default function OrdonnanceForm() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient");
+      const res = await fetch(`${API_URL}/patient`);
       const data = await res.json();
       if (res.ok) {
         setPatients(data);
@@ -166,7 +166,7 @@ export default function OrdonnanceForm() {
     try {
       const url = id
         ? `${API_URL}/ordonnances/${id}`
-        : "${API_URL}/ordonnances";
+        : `${API_URL}/ordonnances`;
 
       const method = id ? "PUT" : "POST";
 

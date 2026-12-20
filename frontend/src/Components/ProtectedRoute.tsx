@@ -28,7 +28,12 @@ export default function ProtectedRoute({
   // Check if user's role is in allowed roles
   if (!allowedRoles.includes(user.role)) {
     // Redirect to their appropriate dashboard
-    const redirectPath = user.role === "Receptionist" ? "/secretary-dashboard" : "/";
+    const redirectPath =
+      user.role === "Receptionist"
+        ? "/secretary-dashboard"
+        : user.role === "SuperAdmin"
+        ? "/platform"
+        : "/";
     return <Navigate to={redirectPath} replace />;
   }
 

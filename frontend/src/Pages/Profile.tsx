@@ -19,7 +19,7 @@ export default function Profile() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch("${API_URL}/auth/me", {
+        const res = await fetch(`${API_URL}/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -56,7 +56,7 @@ export default function Profile() {
     }
 
     try {
-      const res = await fetch("${API_URL}/auth/profile", {
+      const res = await fetch(`${API_URL}/auth/profile`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -85,7 +85,7 @@ export default function Profile() {
   // =============================
   const updateBio = async () => {
     try {
-      const res = await fetch("${API_URL}/auth/bio", {
+      const res = await fetch(`${API_URL}/auth/bio`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

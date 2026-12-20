@@ -99,7 +99,7 @@ export default function FactureForm() {
 
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient");
+      const res = await fetch(`${API_URL}/patient`);
       const data = await res.json();
       if (res.ok) {
         setPatients(data);
@@ -205,7 +205,7 @@ export default function FactureForm() {
     try {
       const url = id
         ? `${API_URL}/factures/${id}`
-        : "${API_URL}/factures";
+        : `${API_URL}/factures`;
 
       const method = id ? "PUT" : "POST";
 

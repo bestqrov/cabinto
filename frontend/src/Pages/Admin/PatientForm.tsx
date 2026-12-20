@@ -133,7 +133,7 @@ export default function PatientForm() {
     try {
       const url = id 
         ? `${API_URL}/patient/${id}`
-        : "${API_URL}/patient";
+        : `${API_URL}/patient`;
       
       const method = id ? "PUT" : "POST";
 

@@ -82,7 +82,7 @@ export default function InvoicesCreate() {
   // ----- Fetch Patients -----
   const fetchPatients = async () => {
     try {
-      const res = await fetch("${API_URL}/patient", {
+      const res = await fetch(`${API_URL}/patient`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -96,7 +96,7 @@ export default function InvoicesCreate() {
   // ----- Fetch Invoices -----
   const fetchInvoices = async () => {
     try {
-      const res = await fetch("${API_URL}/invoice", {
+      const res = await fetch(`${API_URL}/invoice`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -152,7 +152,7 @@ export default function InvoicesCreate() {
     }
 
     try {
-      let url = "${API_URL}/invoice";
+      let url = `${API_URL}/invoice`;
       let method = "POST";
 
       if (editingId) {

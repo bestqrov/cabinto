@@ -1,3 +1,4 @@
+import { isAuthenticate } from "../middlewares/isAuthenticate";
 import express from "express";
 import {
   createFacture,
@@ -10,6 +11,7 @@ import { generateFacturePDF } from "../controllers/facturePDF.controller";
 import { upload } from "../middlewares/multer";
 
 const router = express.Router();
+router.use(isAuthenticate);
 
 router.post("/", upload.single("fichierTracabilite"), createFacture);
 router.get("/", getFactures);

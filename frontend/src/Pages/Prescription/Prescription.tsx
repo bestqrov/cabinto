@@ -8,7 +8,7 @@ export default function Prescription() {
   const token = localStorage.getItem("token");
 
   async function fetchData() {
-    const res = await fetch("${API_URL}/prescription", {
+    const res = await fetch(`${API_URL}/prescription`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 

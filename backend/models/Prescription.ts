@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose from "mongoose";
 
 interface IPrescription {
@@ -32,6 +33,8 @@ const prescriptionSchema = new mongoose.Schema<IPrescription>(
   },
   { timestamps: true }
 );
+
+prescriptionSchema.plugin(tenantPlugin);
 
 const Prescription = mongoose.model("Prescription", prescriptionSchema);
 export default Prescription;

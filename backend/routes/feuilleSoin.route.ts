@@ -1,3 +1,4 @@
+import { isAuthenticate } from "../middlewares/isAuthenticate";
 import { Router } from "express";
 import {
   createFeuilleSoin,
@@ -8,6 +9,7 @@ import {
 } from "../controllers/feuilleSoin.controller";
 
 const router = Router();
+router.use(isAuthenticate);
 
 router.post("/", createFeuilleSoin);
 router.get("/", getAllFeuilles);

@@ -1,3 +1,4 @@
+import { tenantPlugin } from "../libs/tenantPlugin";
 import mongoose, { Schema } from "mongoose";
 
 const SettingsSchema = new Schema(
@@ -24,5 +25,7 @@ const SettingsSchema = new Schema(
   },
   { timestamps: true }
 );
+
+SettingsSchema.plugin(tenantPlugin);
 
 export default mongoose.model("Settings", SettingsSchema);

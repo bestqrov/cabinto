@@ -91,7 +91,7 @@ export default function PersonnelCreate() {
   // ---------------- Fetch Personnel ----------------
   const fetchPersonnel = async () => {
     try {
-      const res = await fetch("${API_URL}/personnel", {
+      const res = await fetch(`${API_URL}/personnel`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -112,7 +112,7 @@ export default function PersonnelCreate() {
   // Fetch user accounts from Settings/Personnel
   const fetchUserAccounts = async () => {
     try {
-      const res = await fetch("${API_URL}/auth/users", {
+      const res = await fetch(`${API_URL}/auth/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -176,7 +176,7 @@ export default function PersonnelCreate() {
     }
 
     try {
-      let url = "${API_URL}/personnel/create";
+      let url = `${API_URL}/personnel/create`;
       let method = "POST";
 
       if (editingId) {

@@ -44,6 +44,7 @@ import Dashboard from "./Pages/Admin/Dashboard";
 import SecretaryDashboard from "./Pages/Secretary/SecretaryDashboard";
 import DoctorDashboard from "./Pages/DoctorDashboard";
 import PersonnelCreate from "./Pages/Admin/PersonnelCreate";
+import Platform from "./Pages/Platform/Platform";
 
 export default function App() {
   return (
@@ -63,6 +64,14 @@ export default function App() {
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route
+          path="/platform"
+          element={
+            <ProtectedRoute allowedRoles={["SuperAdmin"]}>
+              <Platform />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Profile */}
         <Route

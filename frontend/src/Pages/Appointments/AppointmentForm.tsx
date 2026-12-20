@@ -400,9 +400,14 @@ export default function AppointmentForm() {
                     <option value="Douleur">😣 Douleur</option>
                     <option value="Contrôle">🔍 Contrôle</option>
                     <option value="Consultation">🩺 Consultation</option>
+                    <option value="Détartrage">🪥 Détartrage</option>
+                    <option value="Soins">🦷 Soins / Carie</option>
+                    <option value="Extraction">🦷 Extraction</option>
+                    <option value="Orthodontie">😁 Orthodontie</option>
+                    <option value="Implant">🔩 Implant</option>
                     <option value="Suivi">📋 Suivi</option>
                     <option value="Urgence">🚨 Urgence</option>
-                    <option value="Esthétique">✨ Esthétique</option>
+                    <option value="Esthétique">✨ Esthétique dentaire</option>
                     <option value="Autre">📌 Autre</option>
                   </select>
                   <p className="text-xs text-gray-500 mt-1">💡 Raison de la consultation</p>

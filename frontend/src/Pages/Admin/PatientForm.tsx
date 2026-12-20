@@ -559,9 +559,9 @@ export default function PatientForm() {
                     <option value="">Sélectionner un motif</option>
                     <option value="Douleur">😣 Douleur</option>
                     <option value="Contrôle">🔍 Contrôle</option>
-                    <option value="Détartrage">🩺 Consultation</option>
-                    <option value="Esthétique">✨ Esthétique</option>
-                    <option value="Orthodontie">🩺 Suivi</option>
+                    <option value="Détartrage">🪥 Détartrage</option>
+                    <option value="Esthétique">✨ Esthétique dentaire</option>
+                    <option value="Orthodontie">😁 Orthodontie</option>
                     <option value="Autre">📌 Autre</option>
                   </select>
                   <p className="text-xs text-gray-500 mt-1">💡 Raison principale de la consultation</p>

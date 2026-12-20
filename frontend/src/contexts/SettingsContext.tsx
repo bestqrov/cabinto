@@ -2,7 +2,7 @@ import { API_URL } from '../config';
 import { createContext, useContext, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import axios from "axios";
-import fallbackLogo from "../../assits/Logo.png";
+
 
 interface SettingsContextType {
   settings: {
@@ -104,7 +104,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     try {
       const favicon = document.querySelector('link[rel="icon"]') as HTMLLinkElement | null;
       if (favicon) {
-        favicon.href = settings.logo || fallbackLogo || "/logo.svg";
+        favicon.href = settings.logo || "/logo.svg";
       }
     } catch (err) {
       // ignore DOM errors in SSR contexts

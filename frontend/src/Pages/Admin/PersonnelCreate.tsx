@@ -553,7 +553,7 @@ export default function PersonnelCreate() {
                 onChange={handleChange}
                 className="w-full px-4 py-3 border-2 border-teal-200 rounded-lg focus:ring-4 focus:ring-teal-300 focus:border-teal-500 transition-all"
               />
-              <p className="text-xs text-gray-500 mt-1">💡 Ex: Dermatologie, Cardiologie</p>
+              <p className="text-xs text-gray-500 mt-1">💡 Ex: Orthodontie, Implantologie, Parodontologie</p>
             </div>
 
             {/* Date d'embauche */}

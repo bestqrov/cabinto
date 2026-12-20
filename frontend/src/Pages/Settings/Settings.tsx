@@ -890,7 +890,7 @@ export default function Settings() {
                           value={cabinetData.specialite}
                           onChange={handleCabinetChange}
                           className="w-full px-4 py-3 pt-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
-                          placeholder="Ex: Dermatologie & Vénérologie"
+                          placeholder="Ex: Chirurgie Dentaire & Orthodontie"
                         />
                       </div>
 

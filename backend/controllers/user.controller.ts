@@ -95,7 +95,7 @@ export async function registerClinic(req: Request, res: Response) {
       });
       await Settings.create({
         name: String(clinicName).trim(),
-        specialite: specialite || "Médecine Générale",
+        specialite: specialite || "Chirurgie Dentaire",
         adminName: fullname,
         adminEmail: normalizedEmail,
         adminRole: "Admin",

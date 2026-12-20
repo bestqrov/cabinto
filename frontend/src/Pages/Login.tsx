@@ -67,14 +67,14 @@ export default function Login() {
   }, [errorMessage]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-purple-100 p-4" dir="ltr">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-purple-100 p-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 to-teal-100 p-4" dir="ltr">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-teal-100 p-8">
 
         {/* Logo centered */}
         <div className="flex flex-col items-center mb-8">
           <img src="/logo.svg" alt="Cabinto" className="w-24 h-24 mb-4 drop-shadow-md" />
-          <h2 className="text-2xl font-bold text-purple-900 tracking-tight text-center">Cabinto</h2>
-          <p className="text-sm text-purple-600 mt-1 font-medium">Gestion moderne de cabinet médical</p>
+          <h2 className="text-2xl font-bold text-teal-900 tracking-tight text-center">Cabinto</h2>
+          <p className="text-sm text-teal-600 mt-1 font-medium">Gestion moderne de cabinet médical</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -93,7 +93,7 @@ export default function Login() {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-sm"
+              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all outline-none text-sm"
               placeholder="nom@cabinet.com"
               required
             />
@@ -108,7 +108,7 @@ export default function Login() {
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none text-sm"
+              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all outline-none text-sm"
               placeholder="••••••••"
               required
             />
@@ -119,13 +119,13 @@ export default function Login() {
               <input type="checkbox" className="mr-2 rounded border-gray-300 text-blue-600" />
               Se souvenir de moi
             </label>
-            <a href="#" className="text-blue-600 hover:underline font-medium">Mot de passe oublié ?</a>
+            <a href="#" className="text-teal-700 hover:underline font-medium">Mot de passe oublié ?</a>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-purple-700 text-white py-3 rounded-xl hover:bg-purple-800 transition-all font-bold text-sm shadow-lg hover:shadow-purple-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-teal-700 text-white py-3 rounded-xl hover:bg-teal-800 transition-all font-bold text-sm shadow-lg hover:shadow-teal-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Connexion..." : "Se connecter"}
           </button>
@@ -134,7 +134,7 @@ export default function Login() {
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Nouveau cabinet ?{" "}
-          <a href="/register" className="text-purple-700 font-semibold hover:underline">
+          <a href="/register" className="text-teal-700 font-semibold hover:underline">
             Créer un compte gratuitement
           </a>
         </p>

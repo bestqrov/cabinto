@@ -26,8 +26,10 @@ import whatsappRouter from "./routes/whatsapp.route";
 import doctorRouter from "./routes/doctor.route";
 import platformRouter from "./routes/platform.route";
 import path from "path";
+import mongoose from "mongoose";
 
 dotenv.config();
+if (!process.env.JWT_SECRET) console.error("❌ JWT_SECRET n'est pas défini : la connexion échouera");
 const app = express();
 
 // Derrière le reverse proxy de Coolify (Traefik) : vraie IP client pour le rate limit
@@ -75,7 +77,10 @@ app.use(express.json({ limit: "10kb" }));
 // ...
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true });
+  const dbStates = ["disconnected", "connected", "connecting", "disconnecting"];
+  const db = dbStates[mongoose.connection.readyState] || "unknown";
+  const jwt = Boolean(process.env.JWT_SECRET);
+  res.status(db === "connected" && jwt ? 200 : 503).json({ ok: db === "connected" && jwt, db, jwt });
 });
 
 // API Routes

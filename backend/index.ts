@@ -29,6 +29,9 @@ import path from "path";
 dotenv.config();
 const app = express();
 
+// Derrière le reverse proxy de Coolify (Traefik) : vraie IP client pour le rate limit
+app.set("trust proxy", 1);
+
 connecDB();
 
 const authLimiter = rateLimit({
@@ -49,18 +52,30 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(new Error("Not allowed by CORS"));
+        callback(null, false);
       }
     },
     credentials: true,
   })
 );
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        "img-src": ["'self'", "data:", "blob:", "https://res.cloudinary.com"],
+      },
+    },
+  })
+);
 app.use(cookieParser());
 app.use(express.json({ limit: "10kb" }));
 
 // Serve Static Files for Backend Assets if any
 // ...
+
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true });
+});
 
 // API Routes
 app.use("/api/auth/login", authLimiter);
